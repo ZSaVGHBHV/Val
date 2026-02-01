@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Be My Valentine 💘</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #ff9a9e, #fad0c4);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 16px;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 20px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+    }
+
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* FULL-RES VIDEO */
+    .hero-video {
+      width: 100%;
+      height: 260px;
+      border-radius: 18px;
+      margin-bottom: 16px;
+      object-fit: cover;   /* keeps full quality without stretching */
+      background: black;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 24px;
+      line-height: 1.4;
+    }
+
+    .buttons {
+      position: relative;
+      height: 70px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      position: absolute;
+      transition: transform 0.4s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    #noBtn {
+      background: #e0e0e0;
+      color: #333;
+      left: 10%;
+    }
+
+    .love-message {
+      display: none;
+      margin-top: 20px;
+      font-size: 20px;
+      color: #ff4d6d;
+      font-weight: 600;
+    }
+
+    @media (min-width: 600px) {
+      .hero-video { height: 320px; }
+      h1 { font-size: 28px; }
+      p { font-size: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio id="bgMusic" loop>
+    <source src="when-it-comes-to-you.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+
+    <!-- VIDEO INSTEAD OF PHOTO -->
+    <video
+      class="hero-video"
+      src="her-video.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+    ></video>
+
+    <h1> My Baby My Baby My Baby </h1>
+    <p>
+      I may not always have words to tell you how much I love you, but I’ll always find a way to show you I care. My Crush, My dream Girl, All my love today & forever ❤️♾️...
+      
+      Please be my Val🙏🤭
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💖</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+
+    <div class="love-message" id="loveMessage">
+      YAY!!! 🕺Thank you mama 😊
+    </div>
+  </div>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const loveMessage = document.getElementById("loveMessage");
+    const music = document.getElementById("bgMusic");
+
+    document.body.addEventListener("click", () => {
+      music.play().catch(() => {});
+    }, { once: true });
+
+    function moveButton() {
+      const x = Math.random() * 160;
+      const y = Math.random() * 30;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("touchstart", moveButton);
+
+    yesBtn.addEventListener("click", () => {
+      loveMessage.style.display = "block";
+      yesBtn.style.display = "none";
+      noBtn.style.display = "none";
+
+      confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+      });
+    });
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (6 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 10000);
+    }
+
+    setInterval(createHeart, 500);
+  </script>
+
+</body>
+</html>
